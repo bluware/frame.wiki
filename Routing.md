@@ -1,25 +1,42 @@
-## Matching
+### Handler support
 
-Support methods : ``get``, ``post``, ``put``, ``delete``, ``del``, ``cli``, ``deny``.
+Closure support:
+
+```
+$handler = function() {
+    return 'hello';
+};
+```
+
+'Controller@method' support:
+
+```
+$handler = 'Ctrl@make';
+```
+
+Which mean:
+```
+$handler = (new Ctrl)->make();
+```
 
 **Manual matching**
 
 ```
 # GET / 
-$router->match('get', '/', 'Ctrl@get');
+$router->match('get', '/', 'Ctrl@hello');
 
 # POST   /blog 
 # DELETE /blog 
 
-$router->match(['post', 'delete'], '/', 'Ctrl@post_or_delete');
+$router->match(['post', 'delete'], '/', 'Ctrl@hello');
 ```
 
 **HTTP**
 
 ```
-$router->get('/', 'Ctrl@get');
-$router->get('/', 'Ctrl@get');
-$router->get('/', 'Ctrl@get');
+$router->get('/', 'Ctrl@hello');
+$router->post('/', 'Ctrl@hello');
+$router->put('/', 'Ctrl@hello');
 ```
 
 **Console**
