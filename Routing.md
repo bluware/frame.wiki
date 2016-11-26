@@ -2,13 +2,13 @@
 
 Routing matches can handle by any way. You can use ``\Closure`` or string expression ```Controller@method```. Also you can use ``callable`` var as request handler. 
 
-##### Closure example:
+#### Closure example:
 ```
 $handler = function() {
     return 'hello';
 };
 ```
-##### Expression example:
+#### Expression example:
 
 Expression of ``Ctrl@make`` equal ``(new Ctrl)->make()``;
 
@@ -16,7 +16,7 @@ Expression of ``Ctrl@make`` equal ``(new Ctrl)->make()``;
 $handler = 'Ctrl@make';
 ```
 
-##### Middleware example:
+#### Middleware example:
 
 Handler ``must return`` any response. When response equal ``null`` than current handler will be skipped.
 
@@ -35,7 +35,7 @@ Response on similar route pattern will equal ++$num;
 # Matching
 Matching allow use ``get``, ``post``, ``put``, ``delete``, ``del``, ``deny``, ``cli`` methods. Last one used only when ``sapi = 'cli'``. 
 
-##### Global matching
+#### Global matching
 ```
 # GET(/) 
 $router->match('get', '/', 'Ctrl@make');
@@ -44,7 +44,7 @@ $router->match('get', '/', 'Ctrl@make');
 $router->match(['post', 'delete'], '/', 'Ctrl@make');
 ```
 
-##### HTTP methods
+#### HTTP methods
 ```
 # GET && POST && PUT && DELETE
 $router->any('/', 'Ctrl@make');
@@ -68,7 +68,7 @@ $router->del('/', 'Ctrl@make');
 $router->deny('*', 'Ctrl@deny');
 ```
 
-##### CLI Methods
+#### CLI Methods
 
 ```
 # CLI
@@ -76,7 +76,7 @@ $router->cli('make', 'Ctrl@make');
 ```
 
 # Binding
-##### Static binding
+#### Static binding
 ```
 $router->get('/help', function() {
     return 'It http help response.';
@@ -87,7 +87,7 @@ $router->cli('help', function() {
 });
 ```
 
-##### Param binding
+#### Param binding
 ```
 $router->get('/:locale', function($locale) {
     return $locale;
@@ -99,7 +99,7 @@ $router->cli('help :locale', function($locale) {
 });
 ```
 
-##### Param skipping
+#### Param skipping
 ```
 $router->get('/:?/:id', function($id) {
     return $id;
@@ -111,14 +111,14 @@ $router->cli('help :? :id', function($id) {
 });
 ```
 
-##### Not required expression
+#### Not required expression
 ```
 $router->get('/[:locale/]', function($locale = 'en') {
     return $locale;
 });
 ```
 
-##### Enum expression
+#### Enum expression
 ```
 $router->get('/en|en-us[/]', function() {
     return 'You choose engish language!';
@@ -131,7 +131,7 @@ Priority can resolve conflict with execution queue. When it lower than route wil
 
 Default ``$priority`` is ``50`` units. For ``deny()`` method priority is ``$priority + 49``. For global pattern ``deny('*')`` priority is ``199``.
 
-##### Change priority
+#### Change priority
 ```
 $router->get('/:id', 'Ctrl@make', 55);
 ```
@@ -140,7 +140,7 @@ $router->get('/:id', 'Ctrl@make', 55);
 
 Group extension allow to change pattern prefix, namespace prefix, aspect binding.
 
-##### Group example
+#### Group example
 ```
 $router->group([
     'prefix'    => '/api/:version', 
